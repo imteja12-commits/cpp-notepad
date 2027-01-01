@@ -1,0 +1,112 @@
+plugins {
+    id 'com.android.application'
+}
+
+def evalKeystoreFile = rootProject.file("android/evaluation.jks")
+def customKeystorePath = System.getenv("KEYSTORE_PATH")
+
+android {
+    namespace 'com.isha.cppnotepad'
+    compileSdk 35
+    ndkVersion '27.3.13750724'
+
+    defaultConfig {
+        applicationId 'com.isha.cppnotepad'
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0'
+
+        ndk {
+            abiFilters 'arm64-v8a', 'armeabi-v7a', 'x86_64'
+        }
+
+        externalNativeBuild {
+            cmake {
+                arguments '-DANDROID_STL=c++_shared',
+                          '-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON',
+                          '-DSDL_SHARED=ON',
+                          '-DSDL_STATIC=OFF',
+                          '-DSDL_TEST=OFF',
+                          '-DSDL_AUDIO=OFF',
+                          '-DSDL_JOYSTICK=ON',
+                          '-DSDL_HAPTIC=ON',
+                          '-DSDL_SENSOR=OFF',
+                          '-DSDL_POWER=ON',
+                          '-DSDL2TTF_VENDORED=ON',
+                          '-DSDL2TTF_HARFBUZZ=ON',
+                          '-DSDL2TTF_SAMPLES=OFF',
+                          '-DSDL2TTF_INSTALL=OFF'
+                cppFlags '-std=c++17'
+            }
+        }
+    }
+
+    signingConfigs {
+        release {
+            if (customKeystorePath != null && !customKeystorePath.isEmpty()) {
+                storeFile file(customKeystorePath)
+                storePassword System.getenv("KEYSTORE_PASSWORD")
+                keyAlias System.getenv("KEY_ALIAS")
+                keyPassword System.getenv("KEY_PASSWORD")
+            } else if (evalKeystoreFile.exists()) {
+                storeFile evalKeystoreFile
+                storePassword 'cppnotepad-eval'
+                keyAlias 'cppnotepad-eval'
+                keyPassword 'cppnotepad-eval'
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            debuggable true
+            jniDebuggable true
+            applicationIdSuffix ''
+            externalNativeBuild {
+                cmake {
+                    arguments '-DCMAKE_BUILD_TYPE=Debug'
+                }
+            }
+        }
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if ((customKeystorePath != null && !customKeystorePath.isEmpty()) || evalKeystoreFile.exists()) {
+                signingConfig signingConfigs.release
+            }
+            externalNativeBuild {
+                cmake {
+                    arguments '-DCMAKE_BUILD_TYPE=Release'
+                }
+            }
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path file('src/main/cpp/CMakeLists.txt')
+            version '3.22.1'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    packaging {
+        jniLibs {
+            useLegacyPackaging = false
+        }
+        resources {
+            excludes += ['/META-INF/{AL2.0,LGPL2.1}']
+        }
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}

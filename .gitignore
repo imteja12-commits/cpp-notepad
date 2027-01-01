@@ -1,0 +1,26 @@
+# Gradle / Android Studio build outputs
+.gradle/
+build/
+app/build/
+app/.cxx/
+local.properties
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+
+# Host CMake build directories
+build-tests/
+build-preview/
+
+# Keystores (never commit signing keys)
+android/*.jks
+android/*.keystore
+
+# Vendored SDL2 / SDL2_ttf sources (fetch with scripts/fetch_third_party.sh)
+third_party/
+
+# Temporary files
+*.tmp
+*.log
+.DS_Store

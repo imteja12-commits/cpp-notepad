@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Minimal white note page with folded corner and clean ruled lines -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,26 h28 l12,12 v44 a4,4 0 0,1 -4,4 h-36 a4,4 0 0,1 -4,-4 v-52 a4,4 0 0,1 4,-4 z" />
+    <path
+        android:fillColor="#D9E2FF"
+        android:pathData="M62,26 v8 a4,4 0 0,0 4,4 h8 z" />
+    <path
+        android:fillColor="#315EFB"
+        android:pathData="M40,48 h28 a1.8,1.8 0 0,1 0,3.6 h-28 a1.8,1.8 0 0,1 0,-3.6 z" />
+    <path
+        android:fillColor="#8AA4FF"
+        android:pathData="M40,58 h28 a1.8,1.8 0 0,1 0,3.6 h-28 a1.8,1.8 0 0,1 0,-3.6 z" />
+    <path
+        android:fillColor="#8AA4FF"
+        android:pathData="M40,68 h18 a1.8,1.8 0 0,1 0,3.6 h-18 a1.8,1.8 0 0,1 0,-3.6 z" />
+</vector>
